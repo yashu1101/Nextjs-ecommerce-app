@@ -1,5 +1,6 @@
 import { ShowProduct } from "@/components/show-product";
 import { api } from "@/lib/axios";
+import { Suspense } from "react";
 
 export default async function Products() {
   let products;
@@ -11,7 +12,9 @@ export default async function Products() {
     console.log(error.message || "Something went wrong");
   }
 
-
-
-  return <ShowProduct initialData={products}></ShowProduct>;
+  return (
+    <Suspense>
+      <ShowProduct initialData={products}></ShowProduct>;
+    </Suspense>
+  );
 }

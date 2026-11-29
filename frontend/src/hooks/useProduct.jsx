@@ -19,7 +19,7 @@ export const useProduct = ({
     return res?.data;
   };
 
-  // Check karo ki kya user default/initial page par hi hai
+ 
   const isDefaultState =
     !search &&
     !category &&
@@ -42,7 +42,7 @@ export const useProduct = ({
     ],
     queryFn: getAllProduct,
     staleTime: 60 * 1000 * 5,
-    // Agar koi search ya filter laga hai, toh initialData mat do:
+   
     initialData: isDefaultState ? initialData : undefined,
     placeholderData: (previousData) => previousData,
   });
