@@ -30,7 +30,7 @@ export default function Navbar() {
   const { data: user } = useUser();
   // HANDLE LOGOUT
 
-  const { mutate: LogoutMutate, isPending } = useLogout();
+  const { mutate: LogoutMutate } = useLogout();
 
   return (
     <nav className=" relative flex items-center justify-between bg-primary p-2.5">

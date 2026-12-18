@@ -15,6 +15,7 @@ import { useState } from "react";
 import { useSignup } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { LoadingSpinner } from "@/components/spinner/spinner";
+import { toast } from "../ui/toast";
 
 export function SignupForm({ className, ...props }) {
   const router = useRouter();
@@ -36,17 +37,16 @@ export function SignupForm({ className, ...props }) {
       },
       {
         onSuccess: () => {
-          console.log("account created.");
-          router.replace("/auth/login");
+        
+          toast.add({ title: "Account created successfully", type: "success" });
         },
         onError: (error) => {
           console.log(error.message);
-          setMessage(
-            error?.response?.data?.message || "Something went wrong",
-          );
+          setMessage(error?.response?.data?.message || "Something went wrong");
           setTimeout(() => {
             setMessage("");
           }, 3000);
+          toast.add({ title: error?.response?.data?.message || "Failed to create account", type: "error" });
         },
       },
     );
@@ -100,13 +100,15 @@ export function SignupForm({ className, ...props }) {
                   }}
                 />
 
-                <FieldDescription>Password must be at least 6 characters long</FieldDescription>
+                <FieldDescription>
+                  Password must be at least 6 characters long
+                </FieldDescription>
               </Field>
-              <span className="text-red-500" >{message}</span>
+              <span className="text-red-500">{message}</span>
               <Field>
                 <Button type="submit" className="text-foreground">
                   {isPending ? (
-                    <LoadingSpinner message={"Processing"}/>
+                    <LoadingSpinner message={"Processing"} />
                   ) : (
                     " Create Account"
                   )}
@@ -127,13 +129,13 @@ export function SignupForm({ className, ...props }) {
                 </Button>
               </Field>
               <FieldDescription className="text-center">
-                Already have an account? <a href="#">Login</a>
+                Already have an account? <a href="/auth/login">Login</a>
               </FieldDescription>
             </FieldGroup>
           </form>
           <div className="relative hidden bg-primary md:block">
             <img
-              src="/form-image.jpg"
+              src="/form-image.webp"
               alt="Image"
               className="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
             />

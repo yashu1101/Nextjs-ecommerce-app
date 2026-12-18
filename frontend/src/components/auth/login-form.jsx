@@ -15,6 +15,7 @@ import { useLogin } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LoadingSpinner } from "../spinner/spinner";
+import { toast } from "../ui/toast";
 
 export function LoginForm({ className, ...props }) {
   const router = useRouter();
@@ -34,15 +35,15 @@ export function LoginForm({ className, ...props }) {
         password: password,
       },
       {
-        onSuccess: () => {
-          router.replace("/");
+        onSuccess: (data) => {
+          toast.add({ title: "Login successful", type: "success" });
         },
         onError: (error) => {
           console.log(error.message);
-          setMessage(error?.response?.data?.message || "Something went wrong");
-          setTimeout(() => {
-            setMessage("");
-          }, 3000);
+          toast.add({
+            title: error?.response?.data?.message || "Login failed",
+            type: "error",
+          });
         },
       },
     );
@@ -117,7 +118,7 @@ export function LoginForm({ className, ...props }) {
           </form>
           <div className="relative hidden bg-primary md:block">
             <img
-              src="/form-image.jpg"
+              src="/form-image.webp"
               alt="Image"
               className="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
             />
