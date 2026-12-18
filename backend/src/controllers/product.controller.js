@@ -8,8 +8,9 @@ import path from "path"
 export const addProductData = async (req, res) => {
   try {
     const bodyData = req.body;
+  
 
-
+  
 
     if (!req.file) {
       return res.status(400).json({ message: "Image is required" });
@@ -143,6 +144,25 @@ export const updateProductData = async (req, res) => {
   try {
     const productId = req.params.productId;
     let updateData = { ...req.body };
+
+    // UPLOAD IMAGE ON CLOUDINARY 
+    if (req.file) {
+      const imageUrl = await uploadOnCloudinary(
+        "ecommerce/products",
+        req.file.path
+      );
+
+      updateData.thumbnail = imageUrl;
+
+      if (!imageUrl) {
+        return res.status(500).json({ message: "Image upload failed" });
+      } 
+
+      // UNLINK IMAGE 
+      if (imageUrl) {
+        fs.unlinkSync(req.file.path);
+      }
+    }
 
 
     if (req.body.specifications && typeof req.body.specifications === "string") {

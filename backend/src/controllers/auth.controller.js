@@ -92,7 +92,9 @@ export const userLogin = async (req, res) => {
             .status(200)
             .json({
                 message: "You have been logged In.",
-                role: user.role
+                role: user.role,
+                username: user.username,
+                email: user.email
 
             });
 
@@ -149,12 +151,8 @@ export const userLogout = async (req, res) => {
 // step 1: send OTP to user email
 export const sendOTP = async (req, res) => {
 
-
-
     try {
-
         const { email } = req.body;
-
         const user = await User.findOne({ email });
 
         if (!user) {
@@ -265,7 +263,7 @@ export const resetPassword = async (req, res) => {
                 message: result?.error?.issues[0]?.message,
             });
         }
-        console.log("Validation successful:", result.data);
+        // console.log("Validation successful:", result.data);
         const { password } = result.data;
 
         // check if otp is verified

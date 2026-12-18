@@ -19,10 +19,10 @@ export const postCategory = async (req, res) => {
             req.file.path
         );
 
-        console.log("REQ.FILE:", req.file);
-        console.log("REQ.BODY:", req.body);
-        console.log("IMAGE URL:", imageUrl);
-        console.log(bodyData);
+        // console.log("REQ.FILE:", req.file);
+        // console.log("REQ.BODY:", req.body);
+        // console.log("IMAGE URL:", imageUrl);
+        // console.log(bodyData);
         //  add image url
         bodyData.thumbnail = imageUrl;
 
@@ -32,7 +32,7 @@ export const postCategory = async (req, res) => {
             fs.unlinkSync(req.file.path);
         }
 
-        const category = await Category.create( bodyData )
+        const category = await Category.create(bodyData)
         return res.status(201).json({ category, message: "Category added" })
     } catch (error) {
         res.status(500).json({ message: error.message })
@@ -53,6 +53,51 @@ export const getCategory = async (req, res) => {
     }
 
 }
+// controller for update category 
+export const updateCategory = async (req, res) => {
+    try {
+        const { categoryId } = req.params;
+        const updateData = { ...req.body };
+
+        if (req.file) {
+            // Cloudinary upload
+            const imageUrl = await uploadOnCloudinary(
+                "ecommerce/categories",
+                req.file.path
+            );
+
+            if (!imageUrl) {
+                return res.status(500).json({ message: "Image upload failed" });
+            }
+
+            updateData.thumbnail = imageUrl;
+
+
+            if (imageUrl) {
+                fs.unlinkSync(req.file.path);
+            }
+        }
+
+        const category = await Category.findByIdAndUpdate(
+            categoryId,
+            updateData,
+            { new: true, runValidators: true }
+        );
+
+        if (!category) {
+            return res.status(404).json({ message: "Category Not Found" });
+        }
+
+        return res.status(200).json({ category, message: "Category updated" });
+    } catch (error) {
+
+        if (req.file?.path && fs.existsSync(req.file.path)) {
+            fs.unlinkSync(req.file.path);
+        }
+        console.log(error);
+        return res.status(500).json({ message: error.message });
+    }
+};
 // controller for delete category 
 export const deleteCategory = async (req, res) => {
     try {
