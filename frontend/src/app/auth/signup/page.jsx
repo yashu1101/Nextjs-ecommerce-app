@@ -13,7 +13,7 @@ export default function SignupPage() {
 
   useEffect(() => {
     if (!isPending && user) {
-      router.replace("/");
+      router.replace(user.role === "admin" ? "/admin" : "/");
     }
   }, [user, isPending, router]);
 

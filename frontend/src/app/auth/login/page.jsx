@@ -9,13 +9,13 @@ export default function LoginPage() {
   const router = useRouter();
   const { data: user, isPending } = useUser();
 
-  // IF ALLREADY LOGGED IN REDIRECT TO HOME PAGE
+  // IF ALLREADY LOGGED IN REDIRECT TO HOME PAGE OR ADMIN DASHBOARD  
 
-  useEffect(() => {
-    if (!isPending && user) {
-      router.replace("/");
-    }
-  }, [user, isPending, router]);
+ useEffect(() => {
+  if (!isPending && user) {
+    router.replace(user.role === "admin" ? "/admin" : "/");
+  }
+}, [user, isPending, router]);
 
   // LOADING SCREEN
 
