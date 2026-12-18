@@ -1,8 +1,8 @@
 import Carousel from "@/components/carousel/carousel";
 import CategoryBar from "@/components/category-bar/category-bar";
 import Navbar from "@/components/navbar/navbar";
-import { ProductSlider } from "@/components/product-slider/product-slider";
-import { ShowProduct } from "@/components/show-product";
+import ProductSlider from "@/components/product-slider/product-slider";
+
 
 export default function Home() {
   return (
@@ -16,7 +16,10 @@ export default function Home() {
       <div className="pt-20">
         <CategoryBar></CategoryBar>
         <Carousel></Carousel>
-        <ProductSlider></ProductSlider>
+
+        <ProductSlider title={'New Arrivals'} sortBy="new" ></ProductSlider>
+        <ProductSlider title={'Fashion'} category="fashion"></ProductSlider>
+        <ProductSlider title={'Best Smartphones'} category="smartphone" actionLabel="View Smartphones"></ProductSlider>
 
       </div>
     </div>
