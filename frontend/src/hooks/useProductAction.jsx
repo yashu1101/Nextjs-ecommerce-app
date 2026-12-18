@@ -1,5 +1,6 @@
+import { api } from "@/lib/axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "../api/axios";
+
 
 // 1. ADD PRODUCT HOOK
 export const useAddProduct = () => {

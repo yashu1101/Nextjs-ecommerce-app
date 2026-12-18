@@ -1,5 +1,6 @@
+import { api } from "@/lib/axios";
 import { useMutation } from "@tanstack/react-query";
-import { api } from "../api/axios";
+
 
 // OTP SEND HOOK
 
@@ -26,9 +27,9 @@ export const useOtpSender = () => {
 
 export const useOtpVerifier = () => {
   return useMutation({
-    mutationFn: async ({ emailId, otp }) => {
+    mutationFn: async ({ email, otp }) => {
       const res = await api.post("auth/verify-otp", {
-        email: emailId,
+        email: email,
         userOtp: otp,
       });
 
@@ -48,9 +49,9 @@ export const useOtpVerifier = () => {
 
 export const useSetPassword = () => {
   return useMutation({
-    mutationFn: async ({ emailId, password }) => {
+    mutationFn: async ({ email, password }) => {
       const res = await api.patch("auth/reset-password", {
-        email: emailId,
+        email: email,
         password: password,
       });
 

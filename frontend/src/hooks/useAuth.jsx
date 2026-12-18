@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "@/lib/axios"; 
+import { api } from "@/lib/axios";
 
 // SIGNUP HOOK
 export const useSignup = () => {
@@ -22,15 +22,15 @@ export const useSignup = () => {
 
 // LOGIN HOOK
 export const useLogin = () => {
-    const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ email, password }) => {
       const res = await api.post("auth/login", { email, password });
       return res?.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
       console.log(data?.message || "You have been logged in.");
-      queryClient.invalidateQueries(['user'])
+      await queryClient.invalidateQueries({ queryKey: ["user"] });
     },
     onError: (error) =>
       console.log(error?.response?.data?.message || "Something went wrong!"),
