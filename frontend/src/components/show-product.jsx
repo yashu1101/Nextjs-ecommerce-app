@@ -35,7 +35,7 @@ export function ShowProduct({ initialData }) {
     <div>
       <div className=" flex flex-col gap-1.5 bg-[linear-gradient(180deg,#c8e300,transparent)] p-3 fixed top-0 left-0  right-0 z-50">
         <SearchBar></SearchBar>
-        <FilterBar></FilterBar>
+        <FilterBar category={category}></FilterBar>
       </div>
       {isPending ? (
         <LoadingScreen />

@@ -3,6 +3,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { ProductContext } from "@/Context/ProductsContext";
 import { api } from "@/lib/axios";
 
+
 export const FilterBar = ({ category }) => {
   const [brands, setBrands] = useState([]);
   const [colors, setColors] = useState([]);
@@ -119,6 +120,8 @@ export const FilterBar = ({ category }) => {
     getBrands();
     getColors();
   }, [category]);
+
+  
 
   const ChevronIcon = ({ open }) => (
     <svg
