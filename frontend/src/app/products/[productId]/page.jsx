@@ -147,7 +147,7 @@ export default function ViewProduct() {
             />
           </div>
           <div className="flex flex-col text-[14px] gap-2.5 w-full max-w-200  ">
-            <span className="text-[18px] sm:text-[20] font-semibold">
+            <span className="capitalize text-[18px] sm:text-[20] font-semibold">
               {product?.title}
             </span>
             <p className="text-muted">{product?.description}</p>

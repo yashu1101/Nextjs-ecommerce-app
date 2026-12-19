@@ -47,6 +47,7 @@ export function ShowProduct({ initialData }) {
                 key={product._id}
                 id={product._id}
                 title={product.title}
+                brand={product.brand}
                 thumbnail={product?.thumbnail}
                 description={
                   product?.description?.length > 40

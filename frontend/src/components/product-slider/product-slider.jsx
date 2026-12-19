@@ -68,7 +68,7 @@ export default function ProductSlider({
       <div className="mb-4 flex items-end justify-between gap-4 px-1">
         <div>
           {title && (
-            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            <h2 className="capitalize text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
               {title}
             </h2>
           )}
@@ -150,8 +150,8 @@ export default function ProductSlider({
                       {product.category}
                     </p>
                   )}
-                  <h3 className="mt-0.5 line-clamp-2 text-sm font-semibold text-slate-800 group-hover:text-indigo-600">
-                    {product.title || product.name}
+                  <h3 className="capitalize mt-0.5 line-clamp-2 text-sm font-semibold text-slate-800 group-hover:text-indigo-600">
+                    {product.title }
                   </h3>
                 </div>
               </div>

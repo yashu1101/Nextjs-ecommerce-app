@@ -7,7 +7,7 @@ import { toast } from "../ui/toast";
 import { useWishlist } from "@/hooks/useWishlist";
 import Link from "next/link";
 
-export function ProductCard({ id, title, description, thumbnail, price }) {
+export function ProductCard({ id, title, description,brand, thumbnail, price }) {
   const { data: wishlistItem } = useWishlist();
 
   // GET WISHLIST ITEM ID
@@ -68,8 +68,8 @@ export function ProductCard({ id, title, description, thumbnail, price }) {
         className="w-full h-auto"
       />
       <div className="px-2">
-        <span className="font-medium text-[14px]">{title}</span>
-        <p className="text-muted line-clamp-1 text-[12px]">{description}</p>
+        <span className="uppercase text-zinc-400 font-semibold text-[12px]">{brand}</span>
+        <p className="capitalize font-medium  line-clamp-2 sm:text-[14px] text-[12px]">{title}</p>
         <span className="font-bold text-black">₹{price} </span>
       </div>
       <div className="p-2">
