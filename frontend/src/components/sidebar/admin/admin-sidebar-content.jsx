@@ -57,7 +57,7 @@ export default function AdminSidebarContent() {
                   href={"/admin/products"}
                   className="flex items-center gap-1.5">
                   <Package></Package>
-                  <span> Show Products</span>
+                  <span> All Products</span>
                 </Link>
               </SidebarMenuButton>
               <SidebarMenuButton
@@ -92,7 +92,7 @@ export default function AdminSidebarContent() {
                   href={"/admin/categories"}
                   className="flex items-center gap-1.5">
                   <LayoutGridCircles></LayoutGridCircles>
-                  <span> Show Categories</span>
+                  <span> All Categories</span>
                 </Link>
               </SidebarMenuButton>
               <SidebarMenuButton
@@ -113,6 +113,29 @@ export default function AdminSidebarContent() {
         </SidebarGroupContent>
       </SidebarGroup>
       <SidebarGroup>
+        <SidebarGroupLabel>Orders</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                className={
+                  pathname === "/admin/orders"
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    : "bg-none transition-all duration-300 ease"
+                }>
+                <Link
+                  href={"/admin/orders"}
+                  className="flex items-center gap-1.5">
+                  <LayoutGridCircles></LayoutGridCircles>
+                  <span> All Orders</span>
+                </Link>
+              </SidebarMenuButton>
+              
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+      <SidebarGroup>
         <SidebarGroupLabel>Users</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
@@ -127,7 +150,7 @@ export default function AdminSidebarContent() {
                   href={"/admin/users"}
                   className="flex items-center gap-1.5">
                   <User></User>
-                  <span> Show Users</span>
+                  <span> All Users</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
