@@ -2,11 +2,12 @@ import Image from "next/image";
 import { DateFormator } from "@/lib/date-formator";
 import { ReviewForm } from "../reviews/review-form";
 import { CurrencyFormatter } from "@/lib/currency-formator";
+import Link from "next/link";
 
 export default function OrderCard({
   quantity,
   src,
-  id,
+  orderId,
   productId,
   price,
 
@@ -15,7 +16,7 @@ export default function OrderCard({
   updatedAt,
 }) {
   return (
-    <div className="relative flex gap-3.5 w-full max-w-100 items-center text-[14px] bg-white border rounded-[10px] p-2.5 py-5">
+    <Link href={`/orders/${orderId}`} className="relative flex gap-3.5 w-full max-w-100 items-center text-[14px] bg-white border rounded-[10px] p-2.5 py-5">
       <div className="relative">
         <Image
           src={src}
@@ -47,6 +48,6 @@ export default function OrderCard({
         {" "}
         {`${orderStatus?.charAt(0).toUpperCase() + orderStatus.slice(1)} ${orderStatus === "delivered" ? "✅" : orderStatus === "cancelled" ? "❌" : orderStatus === "shipped" ? "🚚" : orderStatus === "pending" ? "⏳" : ""}`}
       </span>
-    </div>
+    </Link>
   );
 }

@@ -53,7 +53,7 @@ export default function Orders() {
             return (
               <OrderCard
                 key={order?._id}
-                id={order?._id}
+                orderId={order?._id}
                 productId={order?.items[0]?.product?._id}
                 src={order?.items[0]?.product?.thumbnail}
                 quantity={order?.items?.length}
