@@ -6,6 +6,7 @@ import Image from "next/image";
 import { toast } from "../ui/toast";
 import { useWishlist } from "@/hooks/useWishlist";
 import Link from "next/link";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 
 export function ProductCard({ id, title, description,brand, thumbnail, price }) {
   const { data: wishlistItem } = useWishlist();
@@ -70,7 +71,7 @@ export function ProductCard({ id, title, description,brand, thumbnail, price }) 
       <div className="px-2">
         <span className="uppercase text-zinc-400 font-semibold text-[12px]">{brand}</span>
         <p className="capitalize font-medium  line-clamp-2 sm:text-[14px] text-[12px]">{title}</p>
-        <span className="font-bold text-black">₹{price} </span>
+        <span className="font-bold text-black tabular-nums ">{CurrencyFormatter(price)}</span>
       </div>
       <div className="p-2">
         <Link href={`/products/${id}`} className="w-full">

@@ -11,6 +11,7 @@ import { useAddCart, useDeleteCart } from "@/hooks/useCartAction";
 import { useSingleProduct } from "@/hooks/useProduct";
 import { useWishlist } from "@/hooks/useWishlist";
 import { useAddWishlist, useDeleteWishlist } from "@/hooks/useWishlistAction";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 import { DateFormator } from "@/lib/date-formator";
 import { CheckCircle, Heart, ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
@@ -156,7 +157,7 @@ export default function ViewProduct() {
               <Star fill="black" stroke="black" size={14}></Star>{" "}
               {product?.rating}
             </span>
-            <span className="font-semibold text-2xl">₹{product?.price}</span>
+            <span className="font-semibold text-2xl tabular-nums">{CurrencyFormatter(product?.price)}</span>
 
             {product?.specifications?.length > 0 && (
               <div className="flex flex-col border-t border-zinc-200 py-5">

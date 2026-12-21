@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Link from "next/link";
 import { BrushCleaning, Ghost } from "lucide-react";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 
 export default function Cart() {
   const router = useRouter();
@@ -107,12 +108,13 @@ export default function Cart() {
           <div className="bg-white shadow-2xl p-3 px-5 fixed bottom-0 left-0  right-0 z-50 flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-muted text-[14px]">Total Price</span>
-              <span className=" text-foreground text-[16px] font-semibold">
-                ₹
-                {cartItem?.reduce(
-                  (total, item) =>
-                    total + item?.quantity * item?.product?.price,
-                  0,
+              <span className=" text-foreground text-[16px] font-semibold tabular-nums">
+                {CurrencyFormatter(
+                  cartItem?.reduce(
+                    (total, item) =>
+                      total + item?.quantity * item?.product?.price,
+                    0,
+                  )
                 )}
               </span>
             </div>

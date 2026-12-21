@@ -3,6 +3,7 @@ import { Button } from "../ui/button";
 import { X } from "lucide-react";
 import { useDeleteCart } from "@/hooks/useCartAction";
 import { toast } from "../ui/toast";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 
 export default function CartCard({
   title,
@@ -41,7 +42,7 @@ export default function CartCard({
       />
       <div className="flex flex-col gap-0.5">
         <span className="px-1.5">{title}</span>
-        <span className="font-semibold px-1.5">₹{price}</span>
+        <span className="font-semibold px-1.5 tabular-nums">{CurrencyFormatter(price)}</span>
         <div className=" flex items-center gap-1.5 ">
           <Button
             className="flex items-center text-foreground p-2.5 py-0 h-5.5"

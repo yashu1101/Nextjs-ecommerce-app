@@ -26,6 +26,7 @@ import LoadingScreen from "../loader/loading-screen";
 import { ReviewCartItem } from "./review-cart-item";
 import { AddressForm } from "./address-form";
 import { useCreateCartOrder, useCreateOrder } from "@/hooks/useOrderAction";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 
 export default function OrderSummary() {
   const { productId } = useParams();
@@ -41,7 +42,8 @@ export default function OrderSummary() {
   // FETCH ADDRESS
 
   const { data: address } = useGetAddress();
-
+  
+  console.log("address", address);
   // GET SELECTED PAYMENT METHOD
 
   const [paymentMethod, setPaymentMethod] = useState("");
@@ -142,17 +144,17 @@ export default function OrderSummary() {
                 />
                 <div className="flex flex-col">
                   <span>{items[0]?.title}</span>
-                  <span className="font-semibold">
-                    <span className="font-normal">Price:</span> ₹
-                    {items[0]?.price}
+                  <span className="font-semibold tabular-nums">
+                    <span className="font-normal">Price:</span> 
+                    {CurrencyFormatter(items[0]?.price)}
                   </span>
                 </div>
               </div>
             </div>
             <div className="flex flex-col flex-1  bg-white border border-muted/20  py-1.5 px-3.5 rounded-[10px]">
               <span>Total Price</span>
-              <span className="font-semibold text-2xl ">
-                ₹{totalPrice || 0}
+              <span className="font-semibold text-2xl tabular-nums ">
+                {CurrencyFormatter(totalPrice || 0)}
               </span>
             </div>
           </div>
@@ -169,8 +171,8 @@ export default function OrderSummary() {
             </div>
             <div className="flex flex-col flex-1  bg-white border border-muted/20  py-1.5 px-3.5 rounded-[10px]">
               <span>Total Price</span>
-              <span className="font-semibold text-2xl ">
-                ₹{totalPrice || 0}
+              <span className="font-semibold text-2xl tabular-nums ">
+                {CurrencyFormatter(totalPrice || 0)}
               </span>
             </div>
           </div>

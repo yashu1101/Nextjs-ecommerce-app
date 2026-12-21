@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { DateFormator } from "@/lib/date-formator";
 import { ReviewForm } from "../reviews/review-form";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 
 export default function OrderCard({
   quantity,
@@ -29,7 +30,7 @@ export default function OrderCard({
       </div>
       <div className="flex flex-col gap-0.5">
         <span className="">{`${quantity} Item`}</span>
-        <span className="font-semibold "> Total Price: ₹{price}</span>
+        <span className="font-semibold tabular-nums "> Total Price: {CurrencyFormatter(price)}</span>
         <span
           className={`text-[12px] ${orderStatus === "delivered" ? "text-green-500" : orderStatus === "cancelled" ? "text-red-500" : "text-muted"}`}>
           {orderStatus === "delivered"

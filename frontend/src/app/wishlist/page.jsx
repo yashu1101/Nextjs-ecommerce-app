@@ -58,6 +58,7 @@ export default function Wishlist() {
                 id={item._id}
                 title={item.title}
                 thumbnail={item?.thumbnail}
+                brand={item?.brand}
                 description={
                   item?.description?.length > 40
                     ? `${item.description.slice(0, 40)}...`
