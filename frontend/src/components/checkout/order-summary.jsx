@@ -2,14 +2,7 @@
 import { useGetAddress } from "@/hooks/useAddress";
 import { useCart } from "@/hooks/useCart";
 import { useSingleProduct } from "@/hooks/useProduct";
-import {
-  Banknote,
-  CreditCard,
-  IndianRupee,
-  Pencil,
-  Phone,
-  User,
-} from "lucide-react";
+import { Banknote, CreditCard, IndianRupee, Phone, User } from "lucide-react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -20,13 +13,14 @@ import {
   FieldTitle,
 } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "../ui/button";
 import LoadingScreen from "../loader/loading-screen";
 import { ReviewCartItem } from "./review-cart-item";
 import { AddressForm } from "./address-form";
 import { useCreateCartOrder, useCreateOrder } from "@/hooks/useOrderAction";
 import { CurrencyFormatter } from "@/lib/currency-formator";
+import { toast } from "../ui/toast";
 
 export default function OrderSummary() {
   const { productId } = useParams();
@@ -42,8 +36,8 @@ export default function OrderSummary() {
   // FETCH ADDRESS
 
   const { data: address } = useGetAddress();
-  
-  console.log("address", address);
+
+  // console.log("address", address);
   // GET SELECTED PAYMENT METHOD
 
   const [paymentMethod, setPaymentMethod] = useState("");
@@ -82,7 +76,17 @@ export default function OrderSummary() {
         { productId, paymentMethod },
         {
           onSuccess: () => {
+            toast.add({
+              type: "success",
+              title: "Order placed successfully.",
+            });
             router.push("/orders");
+          },
+          onError: () => {
+            toast.add({
+              type: "error",
+              title: "Order placement failed.",
+            });
           },
         },
       );
@@ -91,7 +95,17 @@ export default function OrderSummary() {
         { paymentMethod },
         {
           onSuccess: () => {
+            toast.add({
+              type: "success",
+              title: "Order placed successfully.",
+            });
             router.push("/orders");
+          },
+          onError: () => {
+            toast.add({
+              type: "error",
+              title: "Order placement failed.",
+            });
           },
         },
       );
@@ -108,24 +122,27 @@ export default function OrderSummary() {
 
       <div className="flex flex-col gap-1.5">
         <span className="font-semibold ml-1.5">Delivery Detail</span>
-        <div className="flex  bg-white border border-muted/20 rounded-[10px]  p-2.5 justify-between">
-          <div className="flex flex-col ">
-            <div className="flex flex-col items-start ">
-              <span className="flex gap-0.5 items-center font-medium ">
-                {" "}
-                <User className=" " fill="black" size={13}></User>{" "}
-                {address?.fullname}
-              </span>
-              <span className="flex gap-0.5 items-center pl-0.5 ">
-                {" "}
-                <Phone className="" fill="black" size={11}></Phone>{" "}
-                {address?.phone}
-              </span>
-            </div>
-            <p className="text-muted m-1 ">{`${address?.addressLine}, ${address?.city}, ${address?.state}, ${address?.pincode}`}</p>
+        {
+          <div className="flex  bg-white border border-muted/20 rounded-[10px]  p-2.5 justify-between">
+           { !address ? <span className="font-medium text-[14px]" >Address is empty. </span> :
+            <div className="flex flex-col ">
+              <div className="flex flex-col items-start ">
+                <span className="flex gap-0.5 items-center font-medium ">
+                  {" "}
+                  <User className=" " fill="black" size={13}></User>{" "}
+                  {address?.fullname}
+                </span>
+                <span className="flex gap-0.5 items-center pl-0.5 ">
+                  {" "}
+                  <Phone className="" fill="black" size={11}></Phone>{" "}
+                  {address?.phone}
+                </span>
+              </div>
+              <p className="text-muted m-1 ">{`${address?.addressLine}, ${address?.city}, ${address?.state}, ${address?.pincode}`}</p>
+            </div>}
+            <AddressForm></AddressForm>
           </div>
-          <AddressForm></AddressForm>
-        </div>
+        }
       </div>
       {/* ORDER SUMMARY  */}
 
@@ -145,7 +162,7 @@ export default function OrderSummary() {
                 <div className="flex flex-col">
                   <span>{items[0]?.title}</span>
                   <span className="font-semibold tabular-nums">
-                    <span className="font-normal">Price:</span> 
+                    <span className="font-normal">Price:</span>
                     {CurrencyFormatter(items[0]?.price)}
                   </span>
                 </div>

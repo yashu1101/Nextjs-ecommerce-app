@@ -26,6 +26,10 @@ export function AddressForm() {
   const [state, setState] = useState("");
   const [pincode, setPincode] = useState(null);
 
+  // HANDLE DIALOG
+
+  const [open, setOpen] = useState(null);
+
   // ADD ADDRESS HOOK
 
   const { mutate: addAddressMutate, isPending } = useAddAddress();
@@ -39,7 +43,6 @@ export function AddressForm() {
   const { mutate: updateAddressMutate, isUpdateAddressPending } =
     useUpdateAddress();
 
-
   // HANDLE ADDRESS FORM
 
   const handleAddressForm = () => {
@@ -49,6 +52,7 @@ export function AddressForm() {
         {
           onSuccess: () => {
             console.log("Address saved.");
+            setOpen(false)
           },
         },
       );
@@ -65,6 +69,7 @@ export function AddressForm() {
         {
           onSuccess: () => {
             console.log("Address updated.");
+             setOpen(false)
           },
         },
       );
@@ -72,7 +77,7 @@ export function AddressForm() {
   };
 
   return (
-    <Dialog>
+    <Dialog open={open}>
       <DialogTrigger
         render={
           <Button variant="outline" className={"border-none"}>

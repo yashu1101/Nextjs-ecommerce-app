@@ -26,19 +26,17 @@ export default function Cart() {
 
   const { data: cartItem, isPending: isCartItemPending } = useCart();
 
-  console.log("isCartItemPending", isCartItemPending);
-  console.log("cartItem", cartItem);
-
   // CART ITEM QUANTITY ACTION HOOK
 
-  const { mutate: IncreaseCartItemMutate } = useIncreaseCart();
-  const { mutate: DecreaseCartItemMutate } = useDecreaseCart();
+  const { mutate: IncreaseCartItemMutate, isPending: isIncreasePending } =
+    useIncreaseCart();
+  const { mutate: DecreaseCartItemMutate, isPending: isDecreasePending } =
+    useDecreaseCart();
 
   // IF USER NOT LOGGED IN, REDIRECT TO LOGIN PAGE
   useEffect(() => {
     if (!user && !isPending) {
       router.replace("/auth/login");
-      
     }
   }, [user, isPending, router]);
 
@@ -101,7 +99,10 @@ export default function Cart() {
                   price={item?.product?.price}
                   quantity={item?.quantity}
                   handleDecrease={handleDecreaseCartQuantity}
-                  handleIncrease={handleIncreaseCartQuantity}></CartCard>
+                  handleIncrease={handleIncreaseCartQuantity}
+                  isIncreasePending={isIncreasePending}
+                  isDecreasePending={isDecreasePending}
+                  ></CartCard>
               );
             })}
           </div>
@@ -114,7 +115,7 @@ export default function Cart() {
                     (total, item) =>
                       total + item?.quantity * item?.product?.price,
                     0,
-                  )
+                  ),
                 )}
               </span>
             </div>

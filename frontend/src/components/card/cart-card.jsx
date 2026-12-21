@@ -14,6 +14,8 @@ export default function CartCard({
   quantity,
   handleDecrease,
   handleIncrease,
+  isIncreasePending,
+  isDecreasePending,
 }) {
   // DELETE CART ITEM HOOK
 
@@ -41,20 +43,20 @@ export default function CartCard({
         className="max-w-25 h-auto"
       />
       <div className="flex flex-col gap-0.5">
-        <span className="px-1.5">{title}</span>
+        <span className="px-1.5 capitalize">{title}</span>
         <span className="font-semibold px-1.5 tabular-nums">{CurrencyFormatter(price)}</span>
         <div className=" flex items-center gap-1.5 ">
           <Button
             className="flex items-center text-foreground p-2.5 py-0 h-5.5"
             onClick={() => handleDecrease(productId)}
-            disabled={quantity <= 1}>
+            disabled={quantity <= 1 || isDecreasePending}>
             -
           </Button>
           <span>Q : {quantity}</span>
           <Button
             className="flex items-center text-foreground p-2.5 py-0 h-5.5"
             onClick={() => handleIncrease(productId)}
-            disabled={quantity >= 10}>
+            disabled={quantity >= 10 || isIncreasePending}>
             +
           </Button>
         </div>
