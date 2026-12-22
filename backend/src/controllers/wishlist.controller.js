@@ -23,7 +23,7 @@ export const getDataFromWishlist = async (req, res) => {
         const wishlistData = await Wishlist.findOne({ user: req.user._id }).populate('products')
         if (!wishlistData || wishlistData.products.length <= 0) return res.status(404).json({ message: "Product not found" })
         res.status(200).json({ products: wishlistData.products })
-        console.log(wishlistData.products);
+        // console.log(wishlistData.products);
     } catch (error) {
         res.status(500).json({ message: error.message })
     }

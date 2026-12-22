@@ -16,6 +16,7 @@ import { orderRoute } from './routes/order.route.js'
 import { chatRoute } from './routes/chat.route.js'
 import { dashboardRoute } from './routes/dashboard.route.js'
 import { addressRoute } from './routes/address.route.js'
+import { accountRoute } from './routes/account.route.js'
 
 
 const app = express()
@@ -51,6 +52,7 @@ app.use(addressRoute)
 app.use(orderRoute)
 app.use(chatRoute)
 app.use(dashboardRoute)
+app.use(accountRoute)
 
 
 

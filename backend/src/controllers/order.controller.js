@@ -118,6 +118,8 @@ export const getOrderByUser = async (req, res) => {
 
         const orders = await Order.find({ user: req.user._id }).populate("items.product", "title price thumbnail");
         if (!orders) return res.status(404).json({ message: "order not found" })
+
+
         res.status(200).json({ orders })
     } catch (error) {
         res.status(500).json({ message: error.message })
@@ -173,7 +175,7 @@ export const cancelOrder = async (req, res) => {
 export const updateOrder = async (req, res) => {
     try {
         const { orderId, orderStatus } = req.body
-        console.log(orderId, orderStatus)
+        // console.log(orderId, orderStatus)
         const order = await Order.findByIdAndUpdate(orderId, { status: orderStatus }, { new: true, runValidators: true })
         if (!order) return res.status(404).json({ message: "Order not found!" })
         res.status(200).json({ message: "Status updated." })
