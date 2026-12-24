@@ -3,16 +3,34 @@ import { Cart } from "../models/cart.model.js"
 import { Order } from "../models/order.model.js"
 import { User } from "../models/user.model.js"
 import { Wishlist } from "../models/wishlist.model.js"
+import bcrypt from 'bcrypt'
 
 export const deleteAccount = async (req, res) => {
     try {
+        const { password } = req.body;
+    
         const userId = req.user._id;
+
+        // TAKE PASSWORD FROM BODY 
+        if (!password) {
+            return res.status(400).json({ message: 'Password is required.' })
+        }
 
         // CHECK ACCOUNT EXIST OR NOT 
 
         const account = await User.findById(userId);
         if (!account) {
             return res.status(404).json({ message: 'Account not found.' });
+        }
+
+        // CONFIRM PASSWORD BEFORE ACCOUNT DELETION 
+
+        const isPasswordCompared = await bcrypt.compare(password, account.password)
+
+        if (!isPasswordCompared) {
+            return res.status(400).json({
+                message: 'Password is incorrect.'
+            })
         }
 
 
@@ -50,6 +68,8 @@ export const deleteAccount = async (req, res) => {
 
         // DELETE USER 
         await User.findByIdAndDelete(userId);
+
+     
 
         return res.status(200).json({ message: 'Account successfully deleted.' });
     } catch (error) {
