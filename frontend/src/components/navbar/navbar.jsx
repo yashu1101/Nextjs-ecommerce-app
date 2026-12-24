@@ -87,10 +87,10 @@ export default function Navbar() {
                       <NavigationMenuLink
                         render={
                           <Link
-                            href="#"
+                            href="/account"
                             className="flex-row items-center gap-2">
                             <User></User>
-                            Profile
+                            Account
                           </Link>
                         }
                       />

@@ -20,7 +20,7 @@ export const userRegister = async (req, res) => {
                 message: result?.error?.issues[0]?.message,
             });
         }
-        console.log("Validation successful:", result.data);
+        // console.log("Validation successful:", result.data);
         const { username, email, password } = result.data;
 
         //  check user exist

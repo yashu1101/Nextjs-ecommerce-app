@@ -39,6 +39,7 @@ export function SignupForm({ className, ...props }) {
         onSuccess: () => {
         
           toast.add({ title: "Account created successfully", type: "success" });
+          router.push("/auth/login");
         },
         onError: (error) => {
           console.log(error.message);

@@ -13,8 +13,9 @@ export const useSignup = () => {
 
       return res?.data;
     },
-    onSuccess: (data) =>
-      console.log(data?.message || "You have been signed up."),
+    onSuccess: (data) => {
+      console.log(data?.message || "You have been signed up.");
+    },
     onError: (error) =>
       console.log(error?.response?.data?.message || "Something went wrong!"),
   });
@@ -29,7 +30,7 @@ export const useLogin = () => {
       return res?.data;
     },
     onSuccess: async (data) => {
-      console.log(data?.message || "You have been logged in.");
+      // console.log(data?.message || "You have been logged in.");
       await queryClient.invalidateQueries({ queryKey: ["user"] });
     },
     onError: (error) =>
