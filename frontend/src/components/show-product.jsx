@@ -33,7 +33,7 @@ export function ShowProduct({ initialData }) {
 
   return (
     <div>
-      <div className=" flex flex-col gap-1.5 bg-[linear-gradient(180deg,#c8e300,transparent)] p-3 fixed top-0 left-0  right-0 z-50">
+      <div className=" flex flex-col gap-1.5 bg-gradient-to-b from-primary to-transparent p-3 fixed top-0 left-0  right-0 z-50">
         <SearchBar></SearchBar>
         <FilterBar category={category}></FilterBar>
       </div>
@@ -55,10 +55,10 @@ export function ShowProduct({ initialData }) {
                     : product?.description || ""
                 }
                 price={product?.price}></ProductCard>
-            );
+            )
           })}
         </div>
       )}
     </div>
-  );
+  )
 }

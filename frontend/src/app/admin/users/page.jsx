@@ -52,7 +52,7 @@ export default function AdminUsers() {
   };
   return (
     <div className="p-2.5 bg-white">
-      <span className="block font-bold text-[1.3rem] sm:text-2xl mb-5">Manage Users</span>
+      <span className="block font-bold text-[1.3rem] sm:text-2xl mb-5 text-secondary-foreground">Manage Users</span>
       <AdminUsersTable
         data={data}
         handleDeleteUser={handleDeleteUser}

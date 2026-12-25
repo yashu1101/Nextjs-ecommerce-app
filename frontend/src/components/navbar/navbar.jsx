@@ -33,8 +33,8 @@ export default function Navbar() {
   const { mutate: LogoutMutate } = useLogout();
 
   return (
-    <nav className=" relative flex items-center justify-between bg-primary p-2.5">
-      <Link className=" text-[18px] font-semibold" href={"/"}>
+    <nav className=" relative flex items-center justify-between bg-white p-2.5">
+      <Link className="text-primary sm:text-2xl text-[1.3rem] font-bold" href={"/"}>
         Luxerio
       </Link>
 
@@ -43,12 +43,13 @@ export default function Navbar() {
           <input
             type="search"
             placeholder="search products"
-            className="text-[14px] p-2 bg-white rounded-full w-75 sm:block hidden"
+            className="text-[14px] p-2 bg-zinc-200 text-black rounded-full w-75 sm:block hidden "
             onFocus={() => {
               router.push("/products");
             }}
           />
           <Search
+          fill="transparent" stroke="#167D8D"
             className="sm:hidden block"
             onClick={() => {
               router.push("/products");
@@ -59,24 +60,24 @@ export default function Navbar() {
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuTrigger>
-                <User></User>
+                <User fill="#167D8D" stroke="#167D8D"></User>
               </NavigationMenuTrigger>
               <NavigationMenuContent className="">
                 {user ? (
-                  <div className="text-[14px] bg-primary flex flex-col p-2 rounded-[10px]">
-                    <span className="text-muted text-[12px]">Hello,</span>
+                  <div className="text-[14px] bg-primary flex flex-col p-2 rounded-[10px] text-foreground">
+                    <span className="text-gray-200 text-[12px]">Hello,</span>
                     <span className="font-semibold">{user?.username}</span>
                   </div>
                 ) : (
-                  <div className="flex gap-2 border-b py-2.5">
+                  <div className="flex gap-2 border-b py-2.5 text-foreground">
                     <Link
                       href={"/auth/login"}
-                      className="flex-1 flex items-center justify-center font-semibold text-[14px] p-2 text-black bg-primary rounded-[10px]">
+                      className="flex-1 flex items-center justify-center font-semibold text-[14px] p-2  bg-primary rounded-[10px]">
                       Login
                     </Link>
                     <Link
                       href={"/auth/signup"}
-                      className="flex-1 flex items-center justify-center font-semibold text-[14px] p-2 text-black border border-zinc-300 bg-transparent rounded-[10px]">
+                      className="flex-1 flex items-center justify-center font-semibold text-[14px] p-2 text-primary  border border-zinc-300 bg-transparent rounded-[10px]">
                       Signup
                     </Link>
                   </div>

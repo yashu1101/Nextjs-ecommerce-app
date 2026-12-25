@@ -79,7 +79,7 @@ export default function TrackOrder() {
       <main className="min-h-screen bg-white p-4 pt-20 text-gray-900 text-[14px]">
         <div className="mx-auto max-w-xl space-y-5">
           {/* Header */}
-          <header className="rounded-xl bg-primary p-5">
+          <header className="rounded-xl text-foreground bg-primary p-5">
             <h1 className="text-2xl font-bold">Track order</h1>
             <p className="break-all text-sm">Order ID: {order._id}</p>
             {order.status === "cancelled" ? (
@@ -116,7 +116,7 @@ export default function TrackOrder() {
                         <span
                           className={`flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm font-bold ${
                             done
-                              ? "border-primary bg-primary"
+                              ? "border-primary bg-primary text-white"
                               : "border-gray-300 bg-white text-gray-400"
                           }`}>
                           {done ? "✓" : index + 1}

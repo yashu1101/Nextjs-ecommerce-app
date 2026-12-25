@@ -34,7 +34,7 @@ export default function CartCard({
     });
   };
   return (
-    <div className="relative flex gap-3.5 w-full max-w-100 items-center text-[14px] bg-white border rounded-[10px] p-2.5">
+    <div className="relative flex gap-3.5 w-full max-w-100 items-center text-[14px] bg-white border text-secondary-foreground rounded-[10px] p-2.5">
       <Image
         src={src}
         width={500}

@@ -48,7 +48,7 @@ export default function Orders() {
           </div>
         </div>
       ) : (
-        <div className="flex w-full flex-col p-2.5 py-20 gap-2.5 ">
+        <div className="flex w-full flex-col p-2.5 py-20 gap-2.5 text-secondary-foreground">
           {orders?.map((order) => {
             return (
               <OrderCard

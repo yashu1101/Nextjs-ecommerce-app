@@ -70,7 +70,7 @@ export function ProductCard({ id, title, description,brand, thumbnail, price }) 
       />
       <div className="px-2">
         <span className="uppercase text-zinc-400 font-semibold text-[12px]">{brand}</span>
-        <p className="capitalize font-medium  line-clamp-2 sm:text-[14px] text-[12px]">{title}</p>
+        <p className="capitalize font-medium  line-clamp-2 sm:text-[14px] text-[12px] text-secondary-foreground ">{title}</p>
         <span className="font-bold text-black tabular-nums ">{CurrencyFormatter(price)}</span>
       </div>
       <div className="p-2">

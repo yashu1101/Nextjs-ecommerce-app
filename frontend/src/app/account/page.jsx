@@ -8,7 +8,7 @@ export default function Account() {
       <div className="fixed top-0 left-0 right-0 z-50">
         <Navbar></Navbar>
       </div>
-      <div className="flex w-full flex-col p-2.5 pt-20 text-[14px]  sm:text-[16px]">
+      <div className="flex w-full flex-col p-2.5 pt-20 text-[14px]  sm:text-[16px] text-secondary-foreground">
         <span className="text-[16px] sm:text-[18px] font-bold">
           Manage Account
         </span>

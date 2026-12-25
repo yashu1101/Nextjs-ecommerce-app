@@ -49,12 +49,12 @@
 
 :root {
   --background: #f5f5ff;
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(100% 0.00011 271.152);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #c8e300;
+  --primary: #167D8D;
  
 
   --primary-foreground: oklch(0.985 0 0);

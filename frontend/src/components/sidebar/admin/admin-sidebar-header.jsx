@@ -4,8 +4,8 @@ import { Handbag } from "lucide-react";
 export default function AdminSidebarHeader() {
   return (
     <SidebarHeader>
-      <SidebarMenu className=" text-[1.3rem] border-b ">
-        <span className="  font-bold p-2.5">Luxerio</span>
+      <SidebarMenu className="  border-b ">
+        <span className=" sm:text-2xl text-[1.3rem] text-primary font-bold p-2.5">Luxerio</span>
       </SidebarMenu>
     </SidebarHeader>
   );

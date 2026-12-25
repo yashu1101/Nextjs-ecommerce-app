@@ -11,7 +11,7 @@ export default function AdminLayout({ children }) {
                 <AdminSidebar></AdminSidebar>
                 <div className="w-full ">
                     <div className="w-full bg-white p-2.5 fixed top-0 z-50 border-b border-neutral-200">
-                        <SidebarTrigger />
+                        <SidebarTrigger className={'text-primary'} />
                     </div>
                     <div className="p-2.5 pt-20">
                         {children}

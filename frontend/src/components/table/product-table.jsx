@@ -18,6 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Image from "next/image";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 
 export function AdminProductTable({
   data,
@@ -26,9 +27,9 @@ export function AdminProductTable({
 }) {
   // console.log(data)
   return (
-    <Table className="">
+    <Table className="text-secondary-foreground">
       <TableHeader>
-        <TableRow>
+        <TableRow className={''}>
           <TableHead className={"font-semibold"}>Product</TableHead>
           <TableHead className={"font-semibold"}>Category</TableHead>
           <TableHead className={"font-semibold"}>Price</TableHead>
@@ -56,7 +57,7 @@ export function AdminProductTable({
               <TableCell className="font-medium capitalize">
                 {product?.category}
               </TableCell>
-              <TableCell className="font-medium">{`₹${product?.price}`}</TableCell>
+              <TableCell className="font-medium tabular-nums">{CurrencyFormatter(product?.price)}</TableCell>
               <TableCell>{product?.stock}</TableCell>
               <TableCell className="text-right">
                 <DropdownMenu>

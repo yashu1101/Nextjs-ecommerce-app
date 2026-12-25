@@ -29,7 +29,7 @@ export default function AdminSidebarContent() {
               <SidebarMenuButton
                 className={
                   pathname === "/admin"
-                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] text-white transition-all duration-300 ease "
                     : "bg-none transition-all duration-300 ease"
                 }>
                 <Link href={"/admin"} className="flex items-center gap-1.5">
@@ -50,7 +50,7 @@ export default function AdminSidebarContent() {
               <SidebarMenuButton
                 className={
                   pathname === "/admin/products"
-                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] text-white  transition-all duration-300 ease "
                     : "bg-none transition-all duration-300 ease"
                 }>
                 <Link
@@ -63,7 +63,7 @@ export default function AdminSidebarContent() {
               <SidebarMenuButton
                 className={
                   pathname === "/admin/products/add"
-                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] text-white  transition-all duration-300 ease "
                     : "bg-none transition-all duration-300 ease"
                 }>
                 <Link
@@ -85,7 +85,7 @@ export default function AdminSidebarContent() {
               <SidebarMenuButton
                 className={
                   pathname === "/admin/categories"
-                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] text-white  transition-all duration-300 ease "
                     : "bg-none transition-all duration-300 ease"
                 }>
                 <Link
@@ -98,7 +98,7 @@ export default function AdminSidebarContent() {
               <SidebarMenuButton
                 className={
                   pathname === "/admin/categories/add"
-                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] text-white  transition-all duration-300 ease "
                     : "bg-none transition-all duration-300 ease"
                 }>
                 <Link
@@ -120,7 +120,7 @@ export default function AdminSidebarContent() {
               <SidebarMenuButton
                 className={
                   pathname === "/admin/orders"
-                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] text-white  transition-all duration-300 ease "
                     : "bg-none transition-all duration-300 ease"
                 }>
                 <Link
@@ -143,7 +143,7 @@ export default function AdminSidebarContent() {
               <SidebarMenuButton
                 className={
                   pathname === "/admin/users"
-                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] transition-all duration-300 ease "
+                    ? "bg-[linear-gradient(45deg,var(--primary),transparent)] text-white  transition-all duration-300 ease "
                     : "bg-none transition-all duration-300 ease"
                 }>
                 <Link

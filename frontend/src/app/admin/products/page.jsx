@@ -41,7 +41,7 @@ const handleUpdateProduct = (productId) => {
   };
   return (
     <div className="p-2.5 bg-white">
-      <span className="block font-bold text-[1.3rem] sm:text-2xl mb-5">Products</span>
+      <span className="block font-bold text-[1.3rem] sm:text-2xl mb-5 text-secondary-foreground">Products</span>
       <AdminProductTable
         data={data}
         handleDeleteProduct={handleDeleteProduct}

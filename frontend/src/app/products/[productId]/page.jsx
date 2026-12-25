@@ -105,7 +105,7 @@ export default function ViewProduct() {
       {isPending ? (
         <LoadingScreen></LoadingScreen>
       ) : (
-        <div className="flex flex-wrap gap-5 p-5 py-20 bg-white">
+        <div className="flex flex-wrap gap-5 p-5 py-20 bg-white text-secondary-foreground">
           <div className="relative flex flex-col max-w-100 w-full h-auto gap-2.5">
             <Image
               src={product?.thumbnail}
@@ -154,10 +154,12 @@ export default function ViewProduct() {
             <p className="text-muted">{product?.description}</p>
             <span className="flex items-center bg-primary rounded-[10px] w-fit p-3 py-1 gap-1 font-semibold">
               {" "}
-              <Star fill="black" stroke="black" size={14}></Star>{" "}
+              <Star fill="white" stroke="white" size={14}></Star>{" "}
               {product?.rating}
             </span>
-            <span className="font-semibold text-2xl tabular-nums">{CurrencyFormatter(product?.price)}</span>
+            <span className="font-semibold text-2xl tabular-nums">
+              {CurrencyFormatter(product?.price)}
+            </span>
 
             {product?.specifications?.length > 0 && (
               <div className="flex flex-col border-t border-zinc-200 py-5">
@@ -171,7 +173,7 @@ export default function ViewProduct() {
                         <span className="text-muted font-medium text-[12px]">
                           {spec?.key}
                         </span>
-                        <span className="text-foreground">{spec?.value}</span>
+                        <span >{spec?.value}</span>
                       </div>
                     );
                   })}

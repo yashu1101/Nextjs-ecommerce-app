@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LoadingSpinner } from "../spinner/spinner";
 import { toast } from "../ui/toast";
+import Image from "next/image";
 
 export function LoginForm({ className, ...props }) {
   const router = useRouter();
@@ -117,10 +118,12 @@ export function LoginForm({ className, ...props }) {
             </FieldGroup>
           </form>
           <div className="relative hidden bg-primary md:block">
-            <img
+            <Image
+            width={500}
+            height={1000}
               src="/form-image.webp"
               alt="Image"
-              className="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
+              className="absolute inset-0 h-full w-full object-cover brightness-95"
             />
           </div>
         </CardContent>

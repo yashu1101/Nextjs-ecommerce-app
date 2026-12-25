@@ -135,7 +135,7 @@ export default function AdminViewOrders() {
               className={`rounded-full border px-3 py-1 text-xs font-semibold capitalize ${badgeStyle}`}>
               {order?.status}
             </span>
-            <span className="rounded-xl bg-[#c8e300] px-3 py-1 text-base font-bold tabular-nums text-slate-950">
+            <span className="rounded-xl bg-primary px-3 py-1 text-foreground font-bold tabular-nums ">
               {formatINR(order?.totalPrice)}
             </span>
           </div>
@@ -250,7 +250,7 @@ export default function AdminViewOrders() {
               <button
                 type="button"
                 onClick={handleUpdateOrderStatus}
-                className={`w-full rounded-xl ${isUpdatingStatus ? 'bg-orange-500' : 'bg-primary' }  py-2.5 text-sm font-bold text-slate-950 hover:brightness-95 transition cursor-pointer`}>
+                className={`w-full rounded-xl ${isUpdatingStatus ? 'bg-orange-500' : 'bg-primary' }  py-2.5 text-sm font-bold text-foreground hover:brightness-95 transition cursor-pointer`}>
                 {isUpdatingStatus ? "Updating..." : "Update Status"}
               </button>
             </div>

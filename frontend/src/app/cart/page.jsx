@@ -109,7 +109,7 @@ export default function Cart() {
           <div className="bg-white shadow-2xl p-3 px-5 fixed bottom-0 left-0  right-0 z-50 flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-muted text-[14px]">Total Price</span>
-              <span className=" text-foreground text-[16px] font-semibold tabular-nums">
+              <span className=" text-secondary-foreground text-[16px] font-semibold tabular-nums">
                 {CurrencyFormatter(
                   cartItem?.reduce(
                     (total, item) =>

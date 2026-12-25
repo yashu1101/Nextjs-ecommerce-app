@@ -4,6 +4,7 @@ import LoadingScreen from "@/components/loader/loading-screen";
 import { SkeletonAvatar } from "@/components/skeleton/skeleton";
 import { useUser } from "@/hooks/useUser";
 import { api } from "@/lib/axios";
+import { CurrencyFormatter } from "@/lib/currency-formator";
 import { useQuery } from "@tanstack/react-query";
 import {
   IndianRupee,
@@ -31,13 +32,11 @@ export default function Dashboard() {
     },
   });
 
-  
-
   return (
-    <div className="w-full bg-white flex flex-col p-2.5 ">
+    <div className="w-full bg-white flex flex-col p-2.5 text-secondary-foreground ">
       <span className="font-bold text-2xl mb-5">Dashboard</span>
-      <div className="grid gap-5 sm:grid-cols-3 grid-cols-1 ">
-        <div className="flex-1 flex items-center gap-2.5 border  rounded-[10px] p-2">
+      <div className="grid gap-5 sm:grid-cols-3 grid-cols-1 tabular-nums ">
+        <div className="flex-1 flex items-center gap-2.5 border   rounded-[10px] p-2">
           {isDashboardDataPending ? (
             <SkeletonAvatar></SkeletonAvatar>
           ) : (
@@ -91,8 +90,8 @@ export default function Dashboard() {
               <IndianRupee stroke="red"></IndianRupee>
               <div>
                 <span className="flex text-[14px]"> Total Revenue</span>
-                <span className="font-bold text-[1.5rem] sm:text-[2rem]">
-                  {data?.totalRevenue}
+                <span className="font-bold text-[1.5rem] sm:text-[2rem] tabular-nums">
+                  {CurrencyFormatter(data?.totalRevenue)}
                 </span>
               </div>
             </>

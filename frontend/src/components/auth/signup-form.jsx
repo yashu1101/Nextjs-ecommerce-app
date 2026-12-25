@@ -16,6 +16,7 @@ import { useSignup } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { LoadingSpinner } from "@/components/spinner/spinner";
 import { toast } from "../ui/toast";
+import Image from "next/image";
 
 export function SignupForm({ className, ...props }) {
   const router = useRouter();
@@ -37,7 +38,6 @@ export function SignupForm({ className, ...props }) {
       },
       {
         onSuccess: () => {
-        
           toast.add({ title: "Account created successfully", type: "success" });
           router.push("/auth/login");
         },
@@ -47,7 +47,10 @@ export function SignupForm({ className, ...props }) {
           setTimeout(() => {
             setMessage("");
           }, 3000);
-          toast.add({ title: error?.response?.data?.message || "Failed to create account", type: "error" });
+          toast.add({
+            title: error?.response?.data?.message || "Failed to create account",
+            type: "error",
+          });
         },
       },
     );
@@ -135,10 +138,12 @@ export function SignupForm({ className, ...props }) {
             </FieldGroup>
           </form>
           <div className="relative hidden bg-primary md:block">
-            <img
+            <Image
+              width={500}
+              height={1000}
               src="/form-image.webp"
               alt="Image"
-              className="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
+              className="absolute inset-0 h-full w-full object-cover brightness-95"
             />
           </div>
         </CardContent>

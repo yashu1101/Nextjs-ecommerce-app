@@ -14,7 +14,7 @@ export default async function Products() {
 
   return (
     <Suspense>
-      <ShowProduct initialData={products}></ShowProduct>;
+      <ShowProduct initialData={products}></ShowProduct>
     </Suspense>
   );
 }

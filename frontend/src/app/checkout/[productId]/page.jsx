@@ -19,7 +19,7 @@ export default function Checkout() {
     return <LoadingScreen></LoadingScreen>;
   }
   return (
-    <div className="flex w-full justify-center ">
+    <div className="flex w-full justify-center text-secondary-foreground ">
       <div className="flex flex-col p-2.5 gap-2.5 w-full max-w-150">
         <OrderSummary></OrderSummary>
       </div>
